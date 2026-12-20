@@ -1,0 +1,106 @@
+<mujoco model="mycobot_280_scaled_gripper">
+  <!--
+    Modular Robot + 2-Finger Parallel Gripper (MJCF)
+    Base model: MyCobot 280 Pi scaled 2.0x (effective reach ~0.56 m)
+    agar proporsional untuk manipulasi kotak 5x5x5 cm + konveyor + 3 keranjang.
+  -->
+  <default>
+    <default class="robot_joint">
+      <joint type="hinge" axis="0 0 1" damping="1.5" armature="0.05"/>
+    </default>
+    <default class="robot_visual">
+      <geom contype="0" conaffinity="0" group="1" mass="0"/>
+    </default>
+    <default class="gripper_finger">
+      <geom type="box" contype="1" conaffinity="1" condim="4" friction="1.8 0.05 0.005"
+            solref="0.025 1" solimp="0.90 0.95 0.002" rgba="0.22 0.25 0.30 1"/>
+    </default>
+  </default>
+
+  <asset>
+    <mesh name="G_base" file="/home/fathir/proyek_manipulator_robot/mycobot_280_pi/G_base.obj" scale="2 2 2" inertia="shell"/>
+    <mesh name="joint1_pi" file="/home/fathir/proyek_manipulator_robot/mycobot_280_pi/joint1_pi.obj" scale="2 2 2" inertia="shell"/>
+    <mesh name="joint2" file="/home/fathir/proyek_manipulator_robot/mycobot_280_pi/joint2.obj" scale="2 2 2" inertia="shell"/>
+    <mesh name="joint3" file="/home/fathir/proyek_manipulator_robot/mycobot_280_pi/joint3.obj" scale="2 2 2" inertia="shell"/>
+    <mesh name="joint4" file="/home/fathir/proyek_manipulator_robot/mycobot_280_pi/joint4.obj" scale="2 2 2" inertia="shell"/>
+    <mesh name="joint5" file="/home/fathir/proyek_manipulator_robot/mycobot_280_pi/joint5.obj" scale="2 2 2" inertia="shell"/>
+    <mesh name="joint6" file="/home/fathir/proyek_manipulator_robot/mycobot_280_pi/joint6.obj" scale="2 2 2" inertia="shell"/>
+    <mesh name="joint7" file="/home/fathir/proyek_manipulator_robot/mycobot_280_pi/joint7.obj" scale="2 2 2" inertia="shell"/>
+  </asset>
+
+  <worldbody>
+    <body name="g_base" pos="0 0 0.06" quat="1 0 0 0">
+      <geom class="robot_visual" type="mesh" mesh="G_base" pos="0 0 -0.06" quat="0.707107 0 0 0.707107" rgba="0.18 0.18 0.20 1"/>
+      <body name="link1" pos="0 0 0" quat="1 0 0 0">
+        <geom class="robot_visual" type="mesh" mesh="joint1_pi" pos="0 0 0" quat="1 0 0 0" rgba="0.93 0.93 0.93 1"/>
+        <body name="link2" pos="0 0 0.27912" quat="1 0 0 0">
+          <inertial pos="0 -0.0126 -0.0412" mass="0.80" diaginertia="0.0036 0.0032 0.0019"/>
+          <joint name="j1" class="robot_joint" range="-2.9321 2.9321"/>
+          <geom class="robot_visual" type="mesh" mesh="joint2" pos="0 0 -0.12192" quat="0.707107 0 0 -0.707107" rgba="0.93 0.93 0.93 1"/>
+          <body name="link3" pos="0 0 -0.002" quat="0.5 0.5 0.5 -0.5">
+            <inertial pos="-0.108 0 0.1151" mass="1.00" diaginertia="0.0022 0.0110 0.0106"/>
+            <joint name="j2" class="robot_joint" range="-2.4434 2.4434"/>
+            <geom class="robot_visual" type="mesh" mesh="joint3" pos="0 0 0.06512" quat="0.707107 0 -0.707107 0" rgba="0.93 0.93 0.93 1"/>
+            <body name="link4" pos="-0.2208 0 0" quat="1 0 0 0">
+              <inertial pos="-0.0935 0 0.0130" mass="0.80" diaginertia="0.0017 0.0070 0.0066"/>
+              <joint name="j3" class="robot_joint" range="-2.6179 2.6179"/>
+              <geom class="robot_visual" type="mesh" mesh="joint4" pos="0 0 0.06112" quat="0.707107 0 -0.707107 0" rgba="0.93 0.93 0.93 1"/>
+              <body name="link5" pos="-0.192 0 0.12924" quat="0.707107 0 0 -0.707107">
+                <inertial pos="0.0003 -0.0189 -0.0162" mass="0.60" diaginertia="0.0016 0.0011 0.0012"/>
+                <joint name="j4" class="robot_joint" range="-2.6179 2.6179"/>
+                <geom class="robot_visual" type="mesh" mesh="joint5" pos="0 -0.002 -0.069" quat="0.5 0.5 -0.5 0.5" rgba="0.93 0.93 0.93 1"/>
+                <body name="link6" pos="0 -0.14636 -0.002" quat="0.5 0.5 -0.5 0.5">
+                  <inertial pos="0 0.0135 -0.0189" mass="0.45" diaginertia="0.0014 0.0010 0.0010"/>
+                  <joint name="j5" class="robot_joint" range="-2.7052 2.7925"/>
+                  <geom class="robot_visual" type="mesh" mesh="joint6" pos="0 0 -0.076" quat="1 0 0 0" rgba="0.93 0.93 0.93 1"/>
+                  <body name="flange" pos="0 0.0912 0" quat="0.707107 -0.707107 0 0">
+                    <inertial pos="0 0 -0.01" mass="0.20" diaginertia="0.0002 0.0002 0.0003"/>
+                    <joint name="j6" class="robot_joint" range="-3.14 3.1416"/>
+                    <geom class="robot_visual" type="mesh" mesh="joint7" pos="0 0 -0.024" quat="1 0 0 0" rgba="0.18 0.18 0.20 1"/>
+
+                    <!-- 2-Finger Parallel Gripper -->
+                    <body name="gripper_base" pos="0 0 0.014">
+                      <inertial pos="0 0 0.01" mass="0.12" diaginertia="0.0001 0.0001 0.0001"/>
+                      <geom name="gripper_palm" type="box" size="0.052 0.018 0.014" pos="0 0 0"
+                            contype="1" conaffinity="1" rgba="0.15 0.16 0.19 1"/>
+                      <site name="tcp" pos="0 0 0.062" size="0.006" rgba="1 0.2 0.2 0.8"/>
+
+                      <!-- Left Finger (slides +X to close) -->
+                      <body name="left_finger" pos="-0.042 0 0.044">
+                        <inertial pos="0 0 0" mass="0.04" diaginertia="0.00002 0.00002 0.00002"/>
+                        <joint name="finger_left" type="slide" axis="1 0 0" range="0 0.032" damping="2.0"/>
+                        <geom name="left_finger_geom" class="gripper_finger" size="0.006 0.014 0.034"/>
+                        <geom name="left_pad" class="gripper_finger" pos="0.006 0 0.010" size="0.002 0.013 0.020" rgba="0.90 0.55 0.10 1"/>
+                      </body>
+
+                      <!-- Right Finger (slides -X to close) -->
+                      <body name="right_finger" pos="0.042 0 0.044">
+                        <inertial pos="0 0 0" mass="0.04" diaginertia="0.00002 0.00002 0.00002"/>
+                        <joint name="finger_right" type="slide" axis="-1 0 0" range="0 0.032" damping="2.0"/>
+                        <geom name="right_finger_geom" class="gripper_finger" size="0.006 0.014 0.034"/>
+                        <geom name="right_pad" class="gripper_finger" pos="-0.006 0 0.010" size="0.002 0.013 0.020" rgba="0.90 0.55 0.10 1"/>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="act_j1" joint="j1" kp="320" kv="32" ctrlrange="-2.9321 2.9321"/>
+    <position name="act_j2" joint="j2" kp="360" kv="36" ctrlrange="-2.4434 2.4434"/>
+    <position name="act_j3" joint="j3" kp="320" kv="32" ctrlrange="-2.6179 2.6179"/>
+    <position name="act_j4" joint="j4" kp="220" kv="22" ctrlrange="-2.6179 2.6179"/>
+    <position name="act_j5" joint="j5" kp="160" kv="16" ctrlrange="-2.7052 2.7925"/>
+    <position name="act_j6" joint="j6" kp="110" kv="12" ctrlrange="-3.14 3.1416"/>
+    <!-- Gripper actuators: 0.0 = open (~6.8cm gap), 0.019 = firm compliant force-closure on 5cm cube -->
+    <position name="act_finger_left" joint="finger_left" kp="240" kv="28" ctrlrange="0 0.032"/>
+    <position name="act_finger_right" joint="finger_right" kp="240" kv="28" ctrlrange="0 0.032"/>
+  </actuator>
+</mujoco>
+

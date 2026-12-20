@@ -1,0 +1,27 @@
+<mujoco model="uas_sorting_scene">
+  <!--
+    Master Scene MJCF — Integrasi Computer Vision & Task Space Kinematics
+    Menggabungkan modul robot_gripper.xml dan workcell.xml secara modular.
+  -->
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81"/>
+
+  <visual>
+    <headlight diffuse="0.7 0.7 0.7" ambient="0.35 0.35 0.35" specular="0.2 0.2 0.2"/>
+    <global offwidth="1280" offheight="720"/>
+  </visual>
+
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.88 0.88 0.90" rgb2="0.80 0.80 0.83" width="512" height="512"/>
+    <material name="floor_mat" texture="grid" texrepeat="12 12" texuniform="true" reflectance="0.1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.2 0.1 1.8" dir="-0.1 -0.05 -1" directional="false" castshadow="true"/>
+    <geom name="floor" type="plane" size="2 2 0.01" material="floor_mat" contype="1" conaffinity="1"/>
+  </worldbody>
+
+  <include file="robot_gripper.xml"/>
+  <include file="workcell.xml"/>
+</mujoco>
+

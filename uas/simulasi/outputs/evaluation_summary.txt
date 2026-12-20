@@ -1,0 +1,12 @@
+=== RINGKASAN EVALUASI SIMULASI UAS KELOMPOK 5 ===
+Total Durasi Simulasi        : 222.76 detik
+Total Sampel Telemetri       : 22277 titik (100 Hz)
+DLS IK Error (Rata-rata)     : 0.533 mm
+DLS IK Error (P95 / Maks)    : 0.938 mm / 19.917 mm
+TCP Tracking RMSE (Fisika)   : 45.54 mm
+Kecepatan TCP Maks Aktual    : 1.157 m/s
+Akurasi Keranjang RED        : 10/10
+Akurasi Keranjang GREEN      : 10/10
+Akurasi Keranjang BLUE       : 10/10
+Akurasi Bak Ujung (YELLOW)   : 10/10
+TOTAL AKURASI PENYORTIRAN    : 40/40 (100.0%)

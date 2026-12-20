@@ -1,0 +1,26 @@
+# 3 folder di luar folder uas
+mycobot_280_pi/
+mycobot_ros/
+tugas manip tm14/
+
+# Dokumen internal, progres, roadmap & bahan presentasi
+PROGRESSION.md
+WORKINGPATH.md
+uas/bacaan/Tugas Akhir Robot Manipulator.pdf
+uas/bacaan/REV_presentasi_manipulator.pdf
+uas/bacaan/presentasi_manipulator.pdf
+uas/bacaan/panduan_presentasi_uas.md
+uas/bacaan/Naskah Presentasi Robot Manipulator.docx
+uas/bacaan/judul.png
+
+# Virtual environment & Python cache
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE / OS / Temp
+.vscode/
+.idea/
+.DS_Store
+*.log
